@@ -10,7 +10,17 @@ header {
     padding: 30px;
     width: 100%;
     box-sizing: border-box;
-	text-align: center;	
+    text-align: center;
+    position: relative; /* Needed if you have absolutely positioned elements within the header */
+}
+
+#header-link {
+    display: block; /* Make the entire header clickable */
+    text-decoration: none; /* Remove the default link underline */
+    color: inherit; /* Inherit the text color from the header */
+    width: 100%; /* Ensure it covers the full width of the header */
+    height: 100%; /* Ensure it covers the full height of the header */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
 }
 
 footer {
@@ -38,7 +48,9 @@ footer {
 header h1 {
     font-size: 36px;
     margin: 0;
-    color: #3b456b
+    color: #3b456b;
+    position: relative; /* To ensure it's above the pseudo-element if needed */
+    z-index: 1; /* Ensure text is clickable */
 }
 
 .rounded-div {
