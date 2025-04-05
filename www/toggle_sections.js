@@ -30,28 +30,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    navButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
-            const targetId = button.getAttribute('href');
-            if (targetId.startsWith('#')) {
-                event.preventDefault();
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    sectionContents.forEach(content => {
-                        content.style.display = 'none';
-                    });
-                    const contentToShowId = targetId + '-content';
-                    const contentToShow = document.getElementById(contentToShowId);
-                    if (contentToShow) {
-                        contentToShow.style.display = 'block';
-                        const correspondingToggle = document.querySelector(`[data-target="${contentToShowId}"]`);
-                        if (correspondingToggle) {
-                            correspondingToggle.setAttribute('aria-expanded', 'true');
-                        }
-                    }
-                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
-        });
-    });
+	navButtons.forEach(button => {
+		button.addEventListener('click', (event) => {
+			const targetId = button.getAttribute('href');
+			if (targetId.startsWith('#')) {
+				event.preventDefault();
+				const targetElement = document.querySelector(targetId);
+				if (targetElement) {
+					// Hide all section contents
+					sectionContents.forEach(content => {
+						content.style.display = 'none';
+					});
+
+					// Construct the ID of the content to show
+					const contentToShowId = targetId.substring(1) + '-content'; // Remove the '#'
+
+					const contentToShow = document.getElementById(contentToShowId);
+					if (contentToShow) {
+						contentToShow.style.display = 'block';
+
+						// Find the corresponding toggle button and update aria-expanded
+						sectionToggles.forEach(toggle => {
+							if (toggle.dataset.target === contentToShowId) {
+								toggle.setAttribute('aria-expanded', 'true');
+							} else {
+								toggle.setAttribute('aria-expanded', 'false'); // Ensure other toggles are marked as closed
+							}
+						});
+					}
+
+					targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			}
+		});
+	});
 });
