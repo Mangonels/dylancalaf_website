@@ -5,7 +5,10 @@
     <link rel="stylesheet" href="main.css">
     <script src="bubble_hover_off.js" defer></script>
     <script src="toggle_sections.js" defer></script>
-
+    <script src="components/header.js" defer></script>
+    <script src="components/navigation.js" defer></script>
+    <script src="components/footer.js" defer></script>
+	
     <meta name="google-site-verification" content="-vXA1MsvgpnnMoQrEz91klbOx0QZJi5z-d75D6nP5hw" />
     <meta name="description"
         content="Explore the game development portfolio of Dylan Calaf: programmer, designer, and artist, and find out what imaginative games I'm working on.">
@@ -16,20 +19,9 @@
 
 <body>
     <div id="global-container">
-		<header>
-			<a href="index.html" id="header-link">
-				<h1>Dylan Calaf</h1>
-			</a>
-		</header>
-		
-		<nav id="section-nav">
-			<a href="index.html" class="nav-button">Home</a> 
-			<a href="#about-me" class="nav-button">About Me</a>
-			<a href="#solo-projects" class="nav-button">Solo Projects</a>
-			<a href="#academic-projects" class="nav-button">Academic Projects</a>
-			<a href="#work-experience" class="nav-button">Work Experience</a>
-			<a href="https://www.dylancalaflatham.com/resume" target="_blank" class="nav-button">CV</a>
-		</nav>
+	
+        <div id="header-placeholder"></div>
+        <div id="navigation-placeholder"></div>
 		
         <div id="container">
             <main>
@@ -233,14 +225,16 @@
 
             </main>
         </div>
-		<footer>
-			<a href="https://linktr.ee/DylanCalaf">
-				<img src="images/linktree.png" alt="Linktree - Social media and more projects">
-			</a>
-			<span id="speech-bubble">hey! click my icon for more!</span>
-			<br>
-			<p id="darker-text">Thank you for visiting!</p>
-			<p id="darker-text"><b>dylancalaflatham@gmail.com</b></p>
-		</footer>
+		
+        <div id="footer-placeholder"></div>
+
     </div>
+	
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('header-placeholder').innerHTML = headerHTML;
+            document.getElementById('navigation-placeholder').innerHTML = navigationHTML;
+            document.getElementById('footer-placeholder').innerHTML = footerHTML;
+        });
+    </script>
 </body>
