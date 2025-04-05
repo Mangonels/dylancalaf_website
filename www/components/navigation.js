@@ -5,6 +5,6 @@ const navigationHTML = `
         <a href="#solo-projects" class="nav-button">Solo Projects</a>
         <a href="#academic-projects" class="nav-button">Academic Projects</a>
         <a href="#work-experience" class="nav-button">Work Experience</a>
-        <a href="https://www.dylancalaflatham.com/resume" target="_blank" class="nav-button">CV</a>
+        <a href="cv.html" class="nav-button">CV</a>
     </nav>
 `;

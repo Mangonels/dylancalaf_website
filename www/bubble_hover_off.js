@@ -1,14 +1,14 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const image = document.querySelector("footer a img"); // More specific selector
-    const speechBubble = document.querySelector("footer #speech-bubble"); // More specific selector
+    const linktreeIcon = document.querySelector("footer a img");
+    const speechBubble = document.querySelector("footer #speech-bubble");
+    let hasHovered = false;
 
-    if (image && speechBubble) { // Check if elements exist
-        image.addEventListener("mouseover", () => {
-            speechBubble.style.visibility = "visible";
-        });
-
-        image.addEventListener("mouseout", () => {
-            speechBubble.style.visibility = "hidden";
+    if (linktreeIcon && speechBubble) {
+        linktreeIcon.addEventListener("mouseover", () => {
+            if (!hasHovered) {
+                speechBubble.style.visibility = "hidden";
+                hasHovered = true;
+            }
         });
     }
 });
