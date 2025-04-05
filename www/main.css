@@ -168,6 +168,9 @@ main li {
     border: none;
     font-size: 16px;
     cursor: pointer;
+    min-width: 400px; /* Adjust this value as needed */
+    text-align: center; /* Ensure text remains centered within the fixed width */
+    display: inline-block; /* Allows min-width to be respected for inline elements */
 }
 
 .section-toggle:hover {
