@@ -63,7 +63,11 @@ header h1 {
 }
 
 .section-content {
-    /* Removed display: none; */
+    display: none; /* Hidden by default */
+}
+
+.section-content.open {
+    display: block; /* Visible when open */
 }
 
 #speech-bubble {
@@ -165,10 +169,6 @@ main ul {
 main li {
     font-size: 18px;
     margin: 10px 0;
-}
-
-.section-content {
-    /* Hidden by default in JS */
 }
 
 .section-toggle {

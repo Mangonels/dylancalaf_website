@@ -230,23 +230,63 @@
 
     </div>
 	
-    <script>
+	<script>
 		document.addEventListener('DOMContentLoaded', function() {
+			// Insert header, navigation, and footer
 			document.getElementById('header-placeholder').innerHTML = headerHTML;
 			document.getElementById('navigation-placeholder').innerHTML = navigationHTML;
 			document.getElementById('footer-placeholder').innerHTML = footerHTML;
 
-			// Update section links if not on index.html
-			const currentPage = window.location.pathname;
-			if (currentPage !== '/index.html' && currentPage !== '/') {
-				const sectionLinks = document.querySelectorAll('.section-link');
-				sectionLinks.forEach(link => {
-					const hash = link.getAttribute('href');
-					if (hash.startsWith('#')) {
-						link.setAttribute('href', 'index.html' + hash);
-					}
+			// Select only section links (those with class 'section-link')
+			const sectionLinks = document.querySelectorAll('.section-link');
+
+			sectionLinks.forEach(link => {
+				link.addEventListener('click', function(e) {
+					e.preventDefault();
+					const sectionId = this.getAttribute('href').substring(1); // Remove '#'
+					openSectionAndCloseOthers(sectionId);
+					// Update URL hash without triggering hashchange
+					history.pushState(null, null, `#${sectionId}`);
 				});
+			});
+
+			// Handle back/forward navigation
+			window.addEventListener('hashchange', function() {
+				const hash = window.location.hash;
+				if (hash) {
+					const sectionId = hash.substring(1);
+					openSectionAndCloseOthers(sectionId);
+				}
+			});
+
+			// Open section based on initial hash
+			if (window.location.hash) {
+				const sectionId = window.location.hash.substring(1);
+				openSectionAndCloseOthers(sectionId);
+			}
+
+			function openSectionAndCloseOthers(sectionId) {
+				const targetContentId = `${sectionId}-content`;
+				const targetContent = document.getElementById(targetContentId);
+				
+				if (targetContent) {
+					// Manage all section contents
+					const allContents = document.querySelectorAll('.section-content');
+					allContents.forEach(content => {
+						if (content.id === targetContentId) {
+							content.classList.add('open'); // Open the target section
+						} else {
+							content.classList.remove('open'); // Close others
+						}
+					});
+
+					// Scroll to the section
+					const section = document.getElementById(sectionId);
+					if (section) {
+						section.scrollIntoView({ behavior: 'smooth' });
+					}
+				}
 			}
 		});
-    </script>
+	</script>
 </body>
