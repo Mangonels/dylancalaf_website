@@ -36,10 +36,22 @@
     </div>
 	
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('header-placeholder').innerHTML = headerHTML;
-            document.getElementById('navigation-placeholder').innerHTML = navigationHTML;
-            document.getElementById('footer-placeholder').innerHTML = footerHTML;
-        });
+		document.addEventListener('DOMContentLoaded', function() {
+			document.getElementById('header-placeholder').innerHTML = headerHTML;
+			document.getElementById('navigation-placeholder').innerHTML = navigationHTML;
+			document.getElementById('footer-placeholder').innerHTML = footerHTML;
+
+			// Update section links if not on index.html
+			const currentPage = window.location.pathname;
+			if (currentPage !== '/index.html' && currentPage !== '/') {
+				const sectionLinks = document.querySelectorAll('.section-link');
+				sectionLinks.forEach(link => {
+					const hash = link.getAttribute('href');
+					if (hash.startsWith('#')) {
+						link.setAttribute('href', 'index.html' + hash);
+					}
+				});
+			}
+		});
     </script>
 </body>
