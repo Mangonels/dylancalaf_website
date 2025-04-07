@@ -64,10 +64,13 @@ header h1 {
 
 .section-content {
     display: none; /* Hidden by default */
+    opacity: 0;   /* Start invisible */
+    transition: opacity 0.2s ease-in; /* Fade-in over 0.2 seconds */
 }
 
 .section-content.open {
     display: block; /* Visible when open */
+    opacity: 1;    /* Fully visible */
 }
 
 #speech-bubble {
@@ -172,22 +175,34 @@ main li {
 }
 
 .section-toggle {
-    margin-top: 10px;
-    background-color: #5c8b99; /* Neutral button color */
-	opacity: 0.1
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
+    background: none;
     border: none;
-    font-size: 16px;
+    width: 40px;  /* Slightly wider than the triangle for better click area */
+    height: 20px; /* Taller than 8px for usability */
+    position: relative;
     cursor: pointer;
-    min-width: 400px; /* Adjust this value as needed */
-    text-align: center; /* Ensure text remains centered within the fixed width */
-    display: inline-block; /* Allows min-width to be respected for inline elements */
+    display: inline-block; /* Ensures centering with text-align: center */
+    margin: 10px auto; /* Centers within block parent and maintains spacing */
 }
 
-.section-toggle:hover {
-    background-color: #666;
+.section-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;  /* Half of 30px width */
+    border-right: 15px solid transparent; /* Half of 30px width */
+}
+
+.section-toggle[aria-expanded="false"]::before {
+    border-top: 8px solid white; /* Downward triangle when closed */
+}
+
+.section-toggle[aria-expanded="true"]::before {
+    border-bottom: 8px solid white; /* Upward triangle when open */
 }
 
 #button-container button {
