@@ -90,28 +90,18 @@ header h1 {
     color: #000000;
 }
 
-#video {
-    width: 560px;
-    height: 315px;
-    border-width: 2px;
-    border-color: #d6e3ff;
-    border-style: solid;
-}
-
 #contribution-section {
-    width: 30%;
-    margin: auto;
+    width: 100%; /* Takes full width of #container */
+    max-width: 400px; /* Caps width on larger screens */
+    margin: auto; /* Centers within #container */
     text-align: left;
     color: white;
 }
 
 #section-nav {
-    background-color: #e0e0e0; /* Similar to header background */
     display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap to the next line */
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    box-sizing: border-box;
 }
 
 .nav-button {
@@ -172,6 +162,11 @@ main ul {
 main li {
     font-size: 18px;
     margin: 10px 0;
+}
+
+main img {
+    width: 100%; /* Scales to fit parent width */
+    height: auto; /* Maintains aspect ratio */
 }
 
 .section-toggle {
@@ -245,21 +240,29 @@ main li {
     border-radius: 8px; /* Slightly less than container to account for border */
 }
 
-@media (max-width: 1065px) {  /* Adjusted breakpoint: 315px * 3 + 40px gap + some buffer */
-    .project-squares-container {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .project-square {
-        width: 280px;  /* Slightly smaller for medium screens */
-        height: 222px;
-    }
+.video-container {
+    position: relative;
+    width: 100%; /* Takes full width of parent (#container) */
+    padding-top: 56.25%; /* Maintains 16:9 aspect ratio (9/16 = 56.25%) */
 }
 
-@media (max-width: 600px) {
-    .project-square {
-        width: 250px;
-        height: 198px;  /* Maintains aspect ratio */
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Fills the container */
+    height: 100%; /* Fills the container */
+    border-width: 2px;
+    border-color: #d6e3ff;
+    border-style: solid;
+}
+
+@media (max-width: 480px) {
+    #section-nav {
+        flex-direction: column; /* Stacks buttons vertically on small screens */
+    }
+    .nav-button {
+        width: 100%; /* Full width for each button */
+        margin: 5px 0; /* Vertical spacing between buttons */
     }
 }
