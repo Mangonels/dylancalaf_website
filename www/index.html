@@ -287,16 +287,17 @@
 					const allContents = document.querySelectorAll('.section-content');
 					const allToggles = document.querySelectorAll('.section-toggle');
 
-					// Close all sections and update their toggles
 					allContents.forEach(content => {
 						const toggle = Array.from(allToggles).find(t => t.getAttribute('data-target') === content.id);
 						if (content.id === targetContentId) {
-							// Open the target section
+							// Open the target section with fade-in
 							content.style.display = 'block';
-							content.classList.add('open');
+							setTimeout(() => {
+								content.classList.add('open');
+							}, 10); // Small delay to ensure display takes effect before fade
 							if (toggle) toggle.setAttribute('aria-expanded', 'true');
 						} else {
-							// Close other sections
+							// Close other sections instantly
 							content.classList.remove('open');
 							content.style.display = 'none';
 							if (toggle) toggle.setAttribute('aria-expanded', 'false');
