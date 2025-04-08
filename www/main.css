@@ -269,6 +269,11 @@ main img {
     font-size: 16px;
 }
 
+.video-wrapper {
+    width: 80%;         /* Scales the video to 0.8 relative to video-container */
+    margin: 0 auto;     /* Centers the video horizontally */
+}
+
 .video-container {
     position: relative;
     width: 100%; /* Takes full width of parent (#container) */
