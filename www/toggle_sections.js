@@ -10,12 +10,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (targetContent.classList.contains('open')) {
                     targetContent.classList.remove('open');
                     this.setAttribute('aria-expanded', 'false');
-                    targetContent.style.display = 'none'; // Hide immediately (no fade-out)
+                    targetContent.style.display = 'none'; // Hide immediately
                 } else {
                     targetContent.style.display = 'block'; // Make visible first
-                    setTimeout(() => {
-                        targetContent.classList.add('open'); // Then fade in
-                    }, 10); // Small delay for display to take effect
+                    targetContent.classList.add('open'); // Then add open class for opacity transition
                     this.setAttribute('aria-expanded', 'true');
                 }
             }

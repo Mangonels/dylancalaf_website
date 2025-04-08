@@ -258,9 +258,8 @@
 			sectionLinks.forEach(link => {
 				link.addEventListener('click', function(e) {
 					e.preventDefault();
-					const sectionId = this.getAttribute('href').substring(1); // Remove '#'
+					const sectionId = this.getAttribute('href').substring(1);
 					openSectionAndCloseOthers(sectionId);
-					// Update URL hash without triggering hashchange
 					history.pushState(null, null, `#${sectionId}`);
 				});
 			});
@@ -285,13 +284,22 @@
 				const targetContent = document.getElementById(targetContentId);
 				
 				if (targetContent) {
-					// Manage all section contents
 					const allContents = document.querySelectorAll('.section-content');
+					const allToggles = document.querySelectorAll('.section-toggle');
+
+					// Close all sections and update their toggles
 					allContents.forEach(content => {
+						const toggle = Array.from(allToggles).find(t => t.getAttribute('data-target') === content.id);
 						if (content.id === targetContentId) {
-							content.classList.add('open'); // Open the target section
+							// Open the target section
+							content.style.display = 'block';
+							content.classList.add('open');
+							if (toggle) toggle.setAttribute('aria-expanded', 'true');
 						} else {
-							content.classList.remove('open'); // Close others
+							// Close other sections
+							content.classList.remove('open');
+							content.style.display = 'none';
+							if (toggle) toggle.setAttribute('aria-expanded', 'false');
 						}
 					});
 
