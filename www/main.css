@@ -138,6 +138,13 @@ main h2 {
     font-size: 24px;
     margin: 0;
     color: #d6e3ff;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    user-select: none; /* Prevent text selection when clicking */
+}
+
+.section h2:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(214, 227, 255, 0.3);
 }
 
 main h3 {
@@ -173,13 +180,16 @@ main img {
 .section-toggle {
     background: none;
     border: none;
-    width: 40px;  /* Slightly wider than the triangle for better click area */
-    height: 20px; /* Taller than 8px for usability */
+    width: 100%;  /* Full horizontal width for click area */
+    height: 40px; /* Increased click area for better usability */
     position: relative;
     cursor: pointer;
-    display: inline-block; /* Ensures centering with text-align: center */
+    display: block; /* Changed to block to take full width */
     margin: 10px auto; /* Centers within block parent and maintains spacing */
+    transition: transform 0.2s ease;
 }
+
+/* Remove scale on button hover since it's full width now */
 
 .section-toggle::before {
     content: '';
@@ -189,16 +199,54 @@ main img {
     transform: translate(-50%, -50%);
     width: 0;
     height: 0;
-    border-left: 15px solid transparent;  /* Half of 30px width */
-    border-right: 15px solid transparent; /* Half of 30px width */
+    border-left: 18px solid transparent;  /* Larger triangle */
+    border-right: 18px solid transparent; /* Larger triangle */
+    transition: all 0.3s ease;
+}
+
+.section-toggle:hover::before {
+    transform: translate(-50%, -50%) scale(1.2);
 }
 
 .section-toggle[aria-expanded="false"]::before {
-    border-top: 8px solid white; /* Downward triangle when closed */
+    border-top: 12px solid white; /* Downward triangle when closed - larger */
 }
 
 .section-toggle[aria-expanded="true"]::before {
-    border-bottom: 8px solid white; /* Upward triangle when open */
+    border-bottom: 12px solid white; /* Upward triangle when open - larger */
+}
+
+.section-toggle[aria-expanded="false"]:hover::before {
+    border-top-color: #33b5e5; /* Highlight color on hover */
+    border-left-color: transparent;
+    border-right-color: transparent;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.section-toggle[aria-expanded="true"]:hover::before {
+    border-bottom-color: #33b5e5; /* Highlight color on hover */
+    border-left-color: transparent;
+    border-right-color: transparent;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Add a subtle background circle on hover */
+.section-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: rgba(59, 69, 107, 0);
+    transition: background-color 0.2s ease;
+    z-index: -1;
+}
+
+.section-toggle:hover::after {
+    background-color: rgba(59, 69, 107, 0.3);
 }
 
 #button-container button {
