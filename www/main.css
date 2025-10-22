@@ -339,6 +339,50 @@ main img {
     border-style: solid;
 }
 
+/* Back to Top Button */
+#back-to-top {
+    position: fixed;
+    bottom: 60px;
+    right: 80px;
+    width: 100px;
+    height: 100px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    padding: 0;
+}
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+#back-to-top svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transition: filter 0.3s ease;
+}
+
+#back-to-top:hover svg {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+
+#back-to-top:hover svg circle {
+    fill: #33b5e5;
+}
+
 @media (max-width: 480px) {
     #section-nav {
         flex-direction: column; /* Stacks buttons vertically on small screens */
@@ -346,5 +390,12 @@ main img {
     .nav-button {
         width: 100%; /* Full width for each button */
         margin: 5px 0; /* Vertical spacing between buttons */
+    }
+
+    #back-to-top {
+        bottom: 50px;
+        right: 70px;
+        width: 90px;
+        height: 90px;
     }
 }
