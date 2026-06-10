@@ -98,10 +98,16 @@ header h1 {
     color: white;
 }
 
+#navigation-placeholder {
+    background-color: #3b456b; /* Full-width blue band behind the centered nav */
+}
+
 #section-nav {
     display: flex;
     flex-wrap: wrap; /* Allows buttons to wrap to the next line */
     justify-content: center;
+    width: 70%; /* Compress buttons 30% inward from full spread */
+    margin: 0 auto; /* Keep the compressed bar centered */
 }
 
 .nav-button {
@@ -386,6 +392,7 @@ main img {
 @media (max-width: 480px) {
     #section-nav {
         flex-direction: column; /* Stacks buttons vertically on small screens */
+        width: 100%; /* Override desktop compression so stacked buttons stay full-width */
     }
     .nav-button {
         width: 100%; /* Full width for each button */
