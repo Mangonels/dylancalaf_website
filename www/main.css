@@ -35,7 +35,7 @@ footer {
 /* Global layout */
 #global-container {
     width: 100%;
-    overflow: hidden;
+    overflow-x: clip; /* Guard horizontal overflow without breaking sticky nav (hidden would) */
 }
 
 /* Contained content */
@@ -100,6 +100,9 @@ header h1 {
 
 #navigation-placeholder {
     background-color: #3b456b; /* Full-width blue band behind the centered nav */
+    position: sticky; /* Pin the bar to the top once scrolled to (PC) */
+    top: 0;
+    z-index: 1000; /* Stay above page content (videos, etc.) */
 }
 
 #section-nav {
@@ -347,6 +350,7 @@ main img {
 
 /* Back to Top Button */
 #back-to-top {
+    display: none; /* Hidden on PC: the sticky nav makes it redundant. Re-enabled on mobile below. */
     position: fixed;
     bottom: 60px;
     right: 80px;
@@ -390,6 +394,10 @@ main img {
 }
 
 @media (max-width: 480px) {
+    #navigation-placeholder {
+        position: static; /* No floating bar on mobile */
+    }
+
     #section-nav {
         flex-direction: column; /* Stacks buttons vertically on small screens */
         width: 100%; /* Override desktop compression so stacked buttons stay full-width */
@@ -400,6 +408,7 @@ main img {
     }
 
     #back-to-top {
+        display: block; /* Mobile has no floating nav, so keep the back-to-top arrow */
         bottom: 50px;
         right: 70px;
         width: 90px;
