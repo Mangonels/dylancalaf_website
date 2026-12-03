@@ -350,7 +350,6 @@ main img {
 
 /* Back to Top Button */
 #back-to-top {
-    display: none; /* Hidden on PC: the sticky nav makes it redundant. Re-enabled on mobile below. */
     position: fixed;
     bottom: 60px;
     right: 80px;
@@ -408,7 +407,6 @@ main img {
     }
 
     #back-to-top {
-        display: block; /* Mobile has no floating nav, so keep the back-to-top arrow */
         bottom: 50px;
         right: 70px;
         width: 90px;
